@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fajar Satria – Portofolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--aqua:#00B7C9;--ink:#032B3B;--foam:#E8FDFF;--deep:#06465C;--text:#032B3B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--aqua:#0097AB;--ink:#021C27;--foam:#D9F8FD;--deep:#05384A;--text:#021C27;color-scheme:dark}}
+:root[data-theme="dark"]{--aqua:#0097AB;--ink:#021C27;--foam:#D9F8FD;--deep:#05384A;--text:#021C27}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--aqua);color:var(--text);font:400 1.05rem/1.65 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--aqua);z-index:30}
+canvas#bubbles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + .8rem) 1.2rem .8rem;display:flex;justify-content:space-between;align-items:center;background:var(--aqua)}
+.logo{font:900 1.3rem Nunito,system-ui,sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:.4rem .9rem;border-radius:99px;transition:background .25s,color .25s,transform .25s}
+nav a:hover{transform:translateY(-3px)}
+nav a.on{background:var(--ink);color:var(--foam)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+main{position:relative;z-index:2;padding:calc(env(safe-area-inset-top,0px) + 5.5rem) 1.2rem 9rem;max-width:1100px;margin:auto}
+.page{display:none}.page.on{display:block}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.1;color:var(--ink)}
+h2{font-size:clamp(2.2rem,7vw,4.2rem);margin-bottom:1.5rem}
+p{max-width:62ch}
+/* Beranda */
+.hero{min-height:68vh;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero h1{font-size:clamp(3.2rem,14vw,9.5rem);font-weight:800;letter-spacing:-.02em;display:flex;flex-wrap:wrap;gap:0 .25em}
+.w{display:inline-flex}
+.w span{display:inline-block;animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.14s)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.14em) rotate(-3deg)}}
+.hero p{font-size:1.25rem;margin:1.5rem 0 2rem;color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--foam);font:800 1rem Nunito,system-ui,sans-serif;border:0;padding:.9rem 1.7rem;border-radius:99px;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s}
+.btn:hover{transform:scale(1.06)}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.rip{position:absolute;border-radius:50%;background:var(--aqua);opacity:.6;transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.fish{position:fixed;z-index:3;pointer-events:none;width:90px;left:-120px;animation:swim 22s linear infinite}
+.fish.b{width:48px;animation-duration:15s;animation-delay:-6s;top:62%}
+.fish.a{top:30%}
+@keyframes swim{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(30vw) translateY(-20px)}50%{transform:translateX(65vw) translateY(15px)}100%{transform:translateX(calc(100vw + 240px)) translateY(0)}}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.5rem}
+.chip{background:var(--foam);color:var(--ink);font-weight:700;padding:.35rem .9rem;border-radius:99px;font-size:.92rem}
+.security{margin-top:4rem;padding:clamp(1.3rem,4vw,2.4rem);border:2px solid var(--ink);border-radius:1.6rem;background:var(--foam);color:var(--ink);position:relative;overflow:hidden}
+.security::after{content:"";position:absolute;width:180px;height:180px;border:24px solid var(--aqua);border-radius:50%;right:-70px;top:-85px;opacity:.35;pointer-events:none}
+.security-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.security-kicker{display:inline-block;font-size:.78rem;line-height:1;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--aqua);padding:.5rem .75rem;border-radius:99px;margin-bottom:.8rem}
+.security h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:.55rem}
+.security-head p{font-size:.98rem}
+.security-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem}
+.security-tip{padding:1rem;border-radius:1rem;background:#fff;border:1px solid rgba(3,43,59,.18)}
+.security-tip b{display:block;font:900 1rem Nunito,system-ui,sans-serif;margin-bottom:.4rem}
+.security-tip p{font-size:.92rem;line-height:1.5}
+.security-note{position:relative;z-index:1;margin-top:1rem;padding:.85rem 1rem;border-left:4px solid var(--aqua);background:rgba(0,183,201,.12);font-size:.92rem}
+/* Tentang */
+.about{display:grid;gap:2.5rem;grid-template-columns:1fr}
+@media(min-width:800px){.about{grid-template-columns:1.1fr 1fr}}
+.depth{background:var(--ink);color:var(--foam);border-radius:1.4rem;padding:1.6rem}
+.depth h3{color:var(--foam);margin-bottom:1.2rem;font-size:1.5rem}
+.sk{margin-bottom:1.1rem}
+.sk div.l{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.bar{height:12px;border-radius:9px;background:var(--deep);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--aqua);border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.tl{margin-top:2rem;border-left:4px solid var(--ink);padding-left:1.2rem;display:grid;gap:1.2rem}
+.tl b{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:1.15rem;color:var(--ink)}
+/* Proyek */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.filters button{font:800 .95rem Nunito,system-ui,sans-serif;border:0;padding:.5rem 1.1rem;border-radius:99px;background:var(--foam);color:var(--ink);cursor:pointer;transition:transform .2s}
+.filters button:hover{transform:translateY(-3px)}
+.filters button.on{background:var(--ink);color:var(--foam)}
+.grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--ink);color:var(--foam);border-radius:1.4rem;padding:1.5rem;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s ease-out;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card.hide{display:none}
+.card h3{color:var(--foam);font-size:1.6rem;margin:.4rem 0 .6rem}
+.card .d{font-weight:700;color:var(--aqua)}
+.card p{font-size:.97rem;color:var(--foam)}
+.card::after{content:"";position:absolute;width:160%;height:100%;left:-30%;top:100%;background:var(--deep);border-radius:45%;transition:top .6s ease;z-index:0}
+.card:hover::after{top:55%}
+.card>*{position:relative;z-index:1}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tags span{border:2px solid var(--aqua);border-radius:99px;padding:.1rem .65rem;font-size:.82rem}
+/* Kontak */
+.contact{display:grid;gap:1.4rem;max-width:640px}
+.mail{font:900 clamp(1.4rem,5vw,2.6rem) Nunito,system-ui,sans-serif;background:var(--ink);color:var(--foam);border:0;padding:1.2rem 1.6rem;border-radius:1.4rem;cursor:pointer;text-align:left;position:relative;overflow:hidden;transition:transform .25s}
+.mail:hover{transform:rotate(-1.5deg) scale(1.02)}
+.links{display:flex;gap:.8rem;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:6rem;transform:translate(-50%,40px);background:var(--foam);color:var(--ink);font-weight:700;padding:.7rem 1.3rem;border-radius:99px;opacity:0;transition:.35s;z-index:40;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+label{display:grid;gap:.4rem;font-weight:700;color:var(--ink)}
+input,textarea{font:inherit;font-weight:400;padding:.8rem 1rem;border-radius:1rem;border:3px solid var(--ink);background:var(--foam);color:var(--ink);width:100%;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+.anonymous-option{display:flex;align-items:center;gap:.65rem;font-weight:700}
+.anonymous-option input{width:1.15rem;height:1.15rem;margin:0;padding:0;accent-color:var(--ink);flex:none}
+.anonymous-option input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* Laut bawah + transisi */
+.sea{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:4;pointer-events:none}
+.sea i{position:absolute;left:0;bottom:0;width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q50 10 100 40 T200 40 T300 40 T400 40 V90 H0Z' fill='%23032B3B'/%3E%3C/svg%3E") repeat-x;background-size:400px 100%;animation:wv 9s linear infinite}
+.sea i+i{opacity:.45;height:78%;animation-duration:6s;animation-direction:reverse;bottom:auto;top:0;transform:translateY(-8px)}
+.sea i:last-child{opacity:.45;bottom:0;top:auto;height:70%}
+@keyframes wv{to{background-position-x:400px}}
+#wave{position:fixed;left:0;right:0;top:0;height:calc(100% + 120px);z-index:50;pointer-events:none;transform:translateY(100%);background:var(--ink)}
+#wave::before{content:"";position:absolute;left:0;right:0;top:-119px;height:120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q30 10 60 60 T120 60 T180 60 T240 60 V120 H0Z' fill='%23032B3B'/%3E%3C/svg%3E") repeat-x;background-size:240px 100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fish{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bubbles" aria-hidden="true"></canvas>
+<svg class="fish a" viewBox="0 0 90 50" aria-hidden="true"><path d="M5 25 Q30 0 62 25 Q30 50 5 25Z M60 25 L88 6 L82 25 L88 44Z" fill="#fff"/><circle cx="20" cy="22" r="3" fill="#032B3B"/></svg>
+<svg class="fish b" viewBox="0 0 90 50" aria-hidden="true" style="transform:scaleX(1)"><path d="M5 25 Q30 0 62 25 Q30 50 5 25Z M60 25 L88 6 L82 25 L88 44Z" fill="#E8FDFF"/><circle cx="20" cy="22" r="3" fill="#032B3B"/></svg>
+
+<header>
+  <a class="logo" href="#beranda">Beginner Developer</a>
+  <nav id="nav">
+    <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a><a href="#saran">Saran</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page" id="beranda">
+    <div class="hero">
+      <h1 id="name" aria-label="Fajar Satria"></h1>
+      <p>Lulusan SMK Informatika jurusan Rekayasa Perangkat Lunak yang suka membangun website dan aplikasi: rapi di permukaan, kokoh di kedalaman. Klik di mana saja untuk melepas gelembung.</p>
+      <div><a class="btn" href="#proyek">Lihat proyek</a> <a class="btn o" href="#kontak">Ajak kerja sama</a></div>
+      <div class="chips"><span class="chip">Lulusan SMK RPL</span><span class="chip">Web developer</span><span class="chip">JavaScript</span><span class="chip">Basis data</span></div>
+    </div>
+    <aside class="security" aria-labelledby="security-title">
+      <div class="security-head">
+        <div><span class="security-kicker">Education</span><h2 id="security-title">Backend aman itu bukan bonus.</h2><p>Backend yang lalai bisa membuka jalan ke kebocoran data dan akses tanpa izin. Ini beberapa fondasi yang perlu dijaga.</p></div>
+      </div>
+      <div class="security-grid">
+        <article class="security-tip"><b>Jangan bocorkan rahasia</b><p>Simpan password database dan API key di environment variable, bukan di kode frontend atau repository publik.</p></article>
+        <article class="security-tip"><b>Periksa setiap input</b><p>Validasi data di server dan gunakan query berparameter agar input tidak berubah menjadi perintah berbahaya.</p></article>
+        <article class="security-tip"><b>Batasi akses & lindungi akun</b><p>Atur hak akses seperlunya, gunakan autentikasi yang benar, dan simpan password dengan hash yang kuat.</p></article>
+      </div>
+      <p class="security-note"><strong>Ingat:</strong> HTTPS melindungi data saat dikirim, tetapi backend tetap perlu validasi, kontrol akses, dan konfigurasi yang aman.</p>
+    </aside>
+  </section>
+
+  <section class="page" id="tentang">
+    <h2>Tentang saya</h2>
+    <div class="about">
+      <div>
+        <p>Saya Fajar Satria, lulusan SMK Informatika jurusan Rekayasa Perangkat Lunak. Di sekolah saya belajar pemrograman, basis data, dan pengembangan web, lalu terus berlatih lewat proyek-proyek kecil. Saya ingin membangun produk digital yang terasa mengalir seperti arus: mudah dipakai dan tidak memaksa.</p>
+        <div class="tl">
+          <div><b>Sekarang</b><br>Mengerjakan proyek web dan mencari peluang kerja sebagai developer</div>
+          <div><b>Lulus SMK</b><br>SMK Informatika, jurusan Rekayasa Perangkat Lunak</div>
+          <div><b>Masa sekolah</b><br>Belajar algoritma, basis data, HTML, CSS, JavaScript, dan PHP</div>
+        </div>
+      </div>
+      <div class="depth">
+        <h3>Kemampuan</h3>
+        <div class="sk"><div class="l"><span>HTML dan CSS</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+        <div class="sk"><div class="l"><span>JavaScript</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+        <div class="sk"><div class="l"><span>PHP dan Laravel</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+        <div class="sk"><div class="l"><span>Basis data (MySQL)</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+        <div class="sk"><div class="l"><span>Logika dan algoritma</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="proyek">
+    <h2>Proyek</h2>
+    <div class="filters" id="filters" style="display:none">
+      <button class="on" data-f="all">Semua</button><button data-f="web">Web</button><button data-f="desain">Desain</button><button data-f="app">Aplikasi</button>
+    </div>
+    <div class="grid">
+      <article class="card" data-c="web"><div><span class="d">project 1 month</span><h3>Website Sewa Kendaraan</h3><p>Website untuk menyewa kendaraan secara online: lihat pilihan kendaraan, tentukan tanggal sewa, lalu pesan.</p></div><div class="tags"><span>Web</span><span>Rental</span></div></article>
+      <article class="card" data-c="web"><div><span class="d">Project 1 month</span><h3>Website E-commerce</h3><p>Toko online lengkap dengan katalog produk, keranjang belanja, dan proses checkout.</p></div><div class="tags"><span>Web</span><span>E-commerce</span></div></article>
+      <article class="card" data-c="web"><div><span class="d">Project 2 week</span><h3>Perpustakaan Digital</h3><p>Perpustakaan online untuk mencari, melihat, dan mengelola koleksi buku dengan mudah.</p></div><div class="tags"><span>Web</span><span>Basis data</span></div></article>
+      
+      
+      
+    </div>
+  </section>
+
+  <section class="page" id="kontak">
+    <h2>Mari ngobrol</h2>
+    <div class="contact">
+      <p>Punya proyek, ide, atau sekadar ingin menyapa? Klik alamat di bawah untuk menyalinnya.</p>
+      <button class="mail" id="mail">fajaredztdr@gmail.com</button>
+      <div class="links"><a class="btn o" href="#saran">Kirim kritik dan saran</a><a class="btn o" href="#proyek">Lihat karya dulu</a></div>
+    </div>
+  </section>
+
+  <section class="page" id="saran">
+    <h2>Kritik dan saran</h2>
+    <form class="contact" id="feedback-form">
+      <p>Ada yang bisa saya perbaiki dari portofolio ini? Tulis di sini dan pesanmu akan dikirim melalui FormSubmit. Email mungkin memerlukan waktu sekitar 1–3 menit untuk sampai. </p>
+      <div class="filters" id="seg"><button type="button" class="on" data-t="Kritik">Kritik</button><button type="button" data-t="Saran">Saran</button><button type="button" data-t="Kritik dan saran">Keduanya</button></div>
+      <label>Nama<input id="fn" type="text" placeholder="Boleh dikosongkan" autocomplete="name"></label>
+      <label class="anonymous-option"><input id="anonymous" type="checkbox"> Kirim sebagai anonim</label>
+      <label>Pesan<textarea id="fm" rows="6" placeholder="Tulis kritik atau sarannya di sini"></textarea></label>
+      <div class="links"><button class="btn" id="send" type="submit">Kirim pesan</button><button class="btn o" id="cp" type="button">Salin pesan</button></div>
+    </form>
+  </section>
+</main>
+
+<div class="sea" aria-hidden="true"><i></i><i></i></div>
+<div id="wave"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var pages=['beranda','tentang','proyek','kontak','saran'],cur=null,busy=false;
+/* huruf nama bergelombang */
+var nm=document.getElementById('name'),idx=0;
+'Fajar Satria'.split(' ').forEach(function(w){var s=document.createElement('span');s.className='w';w.split('').forEach(function(c){var l=document.createElement('span');l.textContent=c;l.style.setProperty('--i',idx++);s.appendChild(l)});nm.appendChild(s)});
+/* routing */
+function name(){var h=location.hash.slice(1);return pages.indexOf(h)>-1?h:'beranda'}
+function show(n){
+  pages.forEach(function(p){document.getElementById(p).classList.toggle('on',p===n)});
+  document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+n)});
+  window.scrollTo(0,0);document.title=n.charAt(0).toUpperCase()+n.slice(1)+' – Fajar Satria';
+  document.querySelectorAll('.bar i').forEach(function(b){b.style.width='0'});
+  if(n==='tentang')setTimeout(function(){document.querySelectorAll('.bar i').forEach(function(b){b.style.width=b.dataset.w+'%'})},120);
+  cur=n;
+}
+function go(){
+  var n=name();if(n===cur)return;
+  if(cur===null||reduce||!document.getElementById('wave').animate){show(n);return}
+  if(busy){show(n);return}
+  busy=true;var w=document.getElementById('wave');
+  var a=w.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+  a.finished.then(function(){
+    show(name());
+    var b=w.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:620,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'});
+    return b.finished.then(function(){a.cancel();b.cancel();busy=false});
+  }).catch(function(){busy=false;show(name())});
+}
+addEventListener('hashchange',go);go();
+/* filter proyek */
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f)});
+});
+/* tilt kartu */
+document.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('mousemove',function(e){if(reduce)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+x*14+'deg) rotateX('+(-y*14)+'deg) translateY(-6px)'});
+  c.addEventListener('mouseleave',function(){c.style.transform=''});
+});
+/* riak pada tombol */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.btn,.mail');if(!t)return;
+  var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');
+  d.className='rip';d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';
+  t.appendChild(d);setTimeout(function(){d.remove()},700);
+});
+/* salin email */
+var toast=document.getElementById('toast');
+var toastTimer;
+function say(m,duration){toast.textContent=m;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},duration||2000)}
+document.getElementById('mail').addEventListener('click',function(){
+  var t=this.textContent;
+  try{navigator.clipboard.writeText(t).then(function(){say('Email disalin')},function(){say('Salin manual: '+t)})}catch(e){say('Salin manual: '+t)}
+});
+/* kritik dan saran ke email */
+var kind='Kritik';
+var nameInput=document.getElementById('fn'),anonymousInput=document.getElementById('anonymous');
+anonymousInput.addEventListener('change',function(){nameInput.disabled=this.checked});
+nameInput.disabled=anonymousInput.checked;
+document.getElementById('seg').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;kind=b.dataset.t;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+});
+function compose(){
+  var n=anonymousInput.checked?'':nameInput.value.trim(),m=document.getElementById('fm').value.trim();
+  if(!m){say('Tulis pesanmu dulu');document.getElementById('fm').focus();return null}
+  return{to:document.getElementById('mail').textContent.trim(),subj:kind+' untuk portofolio Fajar Satria',name:n,message:m,body:'Pengirim: '+(n||'Anonim')+'\n\n'+m};
+}
+var feedbackForm=document.getElementById('feedback-form');
+feedbackForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var c=compose();if(!c)return;
+  var button=document.getElementById('send');
+  button.disabled=true;
+  say('Mengirim pesan...');
+  var payload={_subject:c.subj,_captcha:'false',message:c.body};
+  if(c.name)payload.name=c.name;
+  fetch('https://formsubmit.co/ajax/'+encodeURIComponent(c.to),{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+  }).then(function(response){
+    return response.json().then(function(result){
+      if(!response.ok||!(result.success===true||result.success==='true')){
+        throw new Error(result.message||'Layanan email menolak pesan (HTTP '+response.status+').');
+      }
+      say('Pesan diterima layanan email. Jika ini pengiriman pertama, verifikasi alamat penerima melalui email FormSubmit.',6000);
+      feedbackForm.reset();
+      nameInput.disabled=false;
+    });
+  }).catch(function(error){
+    say('Pesan gagal dikirim: '+(error.message||'periksa koneksi dan coba lagi.'),6000);
+  }).then(function(){
+    button.disabled=false;
+  });
+});
+document.getElementById('cp').addEventListener('click',function(){
+  var c=compose();if(!c)return;
+  try{navigator.clipboard.writeText('Kepada: '+c.to+'\nSubjek: '+c.subj+'\n\n'+c.body).then(function(){say('Pesan disalin')},function(){say('Gagal menyalin')})}catch(e){say('Gagal menyalin')}
+});
+/* gelembung */
+var cv=document.getElementById('bubbles'),cx=cv.getContext('2d'),W,H,bs=[];
+function size(){var d=devicePixelRatio||1;W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+function mk(x,y,fast){return{x:x,y:y,r:4+Math.random()*(fast?12:22),v:.4+Math.random()*(fast?1.6:1.1),p:Math.random()*6.3,a:.25+Math.random()*.35}}
+for(var i=0;i<36;i++)bs.push(mk(Math.random()*innerWidth,Math.random()*innerHeight));
+function burst(x,y,n){for(var i=0;i<n;i++)bs.push(mk(x+(Math.random()-.5)*50,y+(Math.random()-.5)*30,true))}
+addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY,9)});
+var lm=0;addEventListener('pointermove',function(e){var t=Date.now();if(t-lm>140){lm=t;burst(e.clientX,e.clientY,1)}});
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  for(var i=bs.length-1;i>=0;i--){var b=bs[i];b.y-=b.v;b.p+=.03;b.x+=Math.sin(b.p)*.5;
+    if(b.y<-30){if(i<36){b.y=innerHeight+30;b.x=Math.random()*innerWidth}else{bs.splice(i,1);continue}}
+    cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.283);cx.fillStyle='rgba(232,253,255,'+b.a*.35+')';cx.fill();
+    cx.lineWidth=2;cx.strokeStyle='rgba(232,253,255,'+(b.a+.25)+')';cx.stroke();
+    cx.beginPath();cx.arc(b.x-b.r*.35,b.y-b.r*.35,b.r*.2,0,6.283);cx.fillStyle='rgba(255,255,255,.8)';cx.fill();
+  }
+  requestAnimationFrame(tick);
+}
+if(!reduce)tick();
+})();
+</script>
+</body>
+</html>
